@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saleem Wareez — Shopify Store Designer, SEO &amp; CRO</title>
+  <meta name="description" content="Saleem Wareez is a Shopify store designer in Lagos, Nigeria, helping brands build clear, credible online stores through design, SEO and conversion optimisation.">
+  <meta name="theme-color" content="#101c2c">
+  <meta property="og:title" content="Saleem Wareez — Shopify Store Designer">
+  <meta property="og:description" content="Shopify stores designed with care: clear product pages, thoughtful navigation and a buying experience customers trust.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/portrait-suit.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f6f1e8;
+      --paper-2:#efe7da;
+      --ink:#101c2c;
+      --ink-2:#24344a;
+      --muted:#5d6878;
+      --line:#d8cfc0;
+      --accent:#c96f2e;
+      --accent-dark:#a8561d;
+      --green:#17613f;
+      --white:#fffdf8;
+      --radius:22px;
+      --shadow:0 24px 60px rgba(16,28,44,.14);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-size:17px;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    ::selection{background:var(--accent);color:white}
+    .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+    .serif{font-family:"Fraunces",Georgia,serif;font-weight:560;letter-spacing:-.025em}
+    .eyebrow{
+      display:flex;align-items:center;gap:12px;
+      text-transform:uppercase;letter-spacing:.16em;
+      font-size:.72rem;font-weight:800;color:var(--accent-dark);
+      margin:0 0 18px;
+    }
+    .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+    h1,h2,h3{line-height:1.08;margin:0}
+    h2{font-family:"Fraunces",Georgia,serif;font-weight:560;letter-spacing:-.025em;font-size:clamp(2.15rem,4.6vw,3.7rem)}
+    .lead{color:var(--muted);font-size:1.08rem;max-width:650px}
+    section{padding:104px 0}
+    .section-head{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;margin-bottom:54px}
+    .section-head .lead{margin:0}
+
+    /* Header */
+    .site-header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(246,241,232,.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid transparent;
+      transition:border-color .25s ease,box-shadow .25s ease;
+    }
+    .site-header.scrolled{border-color:var(--line);box-shadow:0 10px 30px rgba(16,28,44,.06)}
+    .header-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.02em}
+    .brand-mark{
+      width:42px;height:42px;border-radius:50%;
+      display:grid;place-items:center;
+      background:var(--ink);color:var(--paper);
+      font-family:"Fraunces",Georgia,serif;font-size:.95rem;letter-spacing:.02em;
+    }
+    .brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+    .nav{display:flex;align-items:center;gap:30px}
+    .nav a{text-decoration:none;font-size:.93rem;font-weight:700;color:var(--ink-2);position:relative;padding:8px 0}
+    .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--accent);transition:right .25s ease}
+    .nav a:hover::after,.nav a.active::after{right:0}
+    .nav .nav-cta{
+      background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;
+    }
+    .nav .nav-cta::after{display:none}
+    .nav .nav-cta:hover{background:var(--accent-dark)}
+    .menu-button{display:none;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+
+    /* Hero */
+    .hero{padding:72px 0 88px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:72px;align-items:center}
+    .hero h1{
+      font-family:"Fraunces",Georgia,serif;font-weight:560;letter-spacing:-.035em;
+      font-size:clamp(3.2rem,7vw,6.15rem);line-height:.98;max-width:720px;
+    }
+    .hero h1 em{font-style:italic;color:var(--accent-dark)}
+    .hero-copy{margin:28px 0 0;color:var(--muted);font-size:1.14rem;max-width:610px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .button{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 24px;border-radius:999px;
+      text-decoration:none;font-weight:800;font-size:.96rem;
+      border:1px solid var(--ink);transition:transform .2s ease,background .2s ease,color .2s ease;
+    }
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--ink);color:var(--paper)}
+    .button-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+    .button-ghost{background:transparent;color:var(--ink)}
+    .button-ghost:hover{background:var(--white)}
+    .hero-meta{
+      display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:42px;padding-top:24px;
+      border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:700;
+    }
+    .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+    .portrait-wrap{position:relative;justify-self:end;width:min(470px,100%)}
+    .portrait-wrap::before{
+      content:"";position:absolute;inset:22px -22px -22px 22px;
+      border:1px solid var(--accent);border-radius:180px 180px 24px 24px;
+    }
+    .portrait{
+      position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;
+      border-radius:180px 180px 24px 24px;box-shadow:var(--shadow);background:var(--ink);
+    }
+    .portrait-note{
+      position:absolute;left:-42px;bottom:34px;max-width:245px;
+      background:var(--white);border:1px solid var(--line);border-radius:16px;
+      padding:16px 18px;box-shadow:0 18px 42px rgba(16,28,44,.13);
+    }
+    .portrait-note strong{display:block;font-size:.95rem;line-height:1.35}
+    .portrait-note span{color:var(--muted);font-size:.86rem;line-height:1.45;display:block;margin-top:4px}
+    .discipline-strip{
+      border-block:1px solid var(--line);padding:20px 0;color:var(--ink-2);
+      font-family:"Fraunces",Georgia,serif;font-size:clamp(1.05rem,2vw,1.35rem);
+    }
+    .discipline-strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+    .discipline-strip span::after{content:"·";color:var(--accent);margin-left:30px}
+    .discipline-strip span:last-child::after{display:none}
+
+    /* Work */
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin:-18px 0 42px}
+    .filter{
+      border:1px solid var(--line);background:transparent;color:var(--ink-2);
+      border-radius:999px;padding:9px 16px;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer;
+    }
+    .filter:hover{border-color:var(--ink)}
+    .filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .work-list{display:grid;gap:78px}
+    .project{display:grid;grid-template-columns:1.15fr .85fr;gap:58px;align-items:center}
+    .project:nth-child(even){grid-template-columns:.85fr 1.15fr}
+    .project:nth-child(even) .project-media{order:2}
+    .project[hidden]{display:none}
+    .project-media{overflow:hidden;border-radius:var(--radius);background:var(--paper-2)}
+    .project-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .project:hover .project-media img{transform:scale(1.035)}
+    .project-number{color:var(--accent-dark);font-weight:800;font-size:.82rem;letter-spacing:.14em}
+    .project h3{font-family:"Fraunces",Georgia,serif;font-weight:560;font-size:clamp(1.8rem,3vw,2.55rem);letter-spacing:-.025em;margin:12px 0 14px}
+    .project p{color:var(--muted);margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;list-style:none}
+    .tags li{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.8rem;font-weight:700;color:var(--ink-2);background:rgba(255,253,248,.55)}
+
+    /* Services */
+    .services{background:var(--ink);color:var(--paper)}
+    .services .eyebrow{color:#e7a36b}
+    .services .lead{color:#b9c3d2}
+    .service-list{border-top:1px solid rgba(246,241,232,.22)}
+    .service{border-bottom:1px solid rgba(246,241,232,.22)}
+    .service summary{
+      list-style:none;cursor:pointer;display:grid;grid-template-columns:58px 1fr auto;gap:22px;align-items:center;
+      padding:27px 4px;
+    }
+    .service summary::-webkit-details-marker{display:none}
+    .service-icon{
+      width:46px;height:46px;border:1px solid rgba(246,241,232,.28);border-radius:50%;
+      display:grid;place-items:center;color:#e7a36b;
+    }
+    .service-icon svg{width:22px;height:22px}
+    .service h3{font-family:"Fraunces",Georgia,serif;font-weight:560;font-size:clamp(1.35rem,2.5vw,2rem);letter-spacing:-.02em}
+    .service-toggle{font-size:1.5rem;line-height:1;color:#e7a36b;transition:transform .25s ease}
+    .service[open] .service-toggle{transform:rotate(45deg)}
+    .service-body{max-width:760px;margin:0 0 30px 80px;color:#c3ccd9}
+    .service-body p{margin:0}
+    .service-body ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:.9rem;font-weight:700;color:var(--paper)}
+    .service-body li::before{content:"— ";color:#e7a36b}
+
+    /* About / process */
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+    .about-photo{border-radius:var(--radius);aspect-ratio:4/4.7;object-fit:cover;object-position:center;box-shadow:var(--shadow)}
+    .about-copy p{color:var(--muted)}
+    .principles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:38px;border-top:1px solid var(--line)}
+    .principle{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+    .principle:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+    .principle strong{display:block;margin-bottom:5px}
+    .principle span{color:var(--muted);font-size:.94rem;line-height:1.55;display:block}
+    .process{background:var(--paper-2)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .step{padding:30px 26px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,253,248,.35)}
+    .step-number{font-family:"Fraunces",Georgia,serif;font-size:2.6rem;color:var(--accent-dark);line-height:1}
+    .step h3{font-size:1.12rem;margin:28px 0 10px}
+    .step p{color:var(--muted);font-size:.95rem;margin:0}
+
+    /* FAQ + contact */
+    .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+    .faq-item{border-top:1px solid var(--line)}
+    .faq-item:last-child{border-bottom:1px solid var(--line)}
+    .faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 2px;font-weight:800}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::after{content:"+";color:var(--accent-dark);font-size:1.35rem;line-height:1}
+    .faq-item[open] summary::after{content:"–"}
+    .faq-item p{color:var(--muted);margin:0 42px 26px 2px}
+    .contact{background:var(--ink);color:var(--paper);padding-bottom:0}
+    .contact .eyebrow{color:#e7a36b}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:start}
+    .contact h2{font-size:clamp(2.7rem,5.6vw,5rem);max-width:620px}
+    .contact-copy{color:#b9c3d2;max-width:540px;margin:24px 0 34px}
+    .contact-links{display:grid;gap:18px}
+    .contact-links a{text-decoration:none;font-weight:800}
+    .contact-links small{display:block;color:#93a2b6;text-transform:uppercase;letter-spacing:.13em;font-size:.68rem;margin-bottom:2px}
+    .contact-links a:hover{color:#e7a36b}
+    .contact-form{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+    .contact-form h3{font-family:"Fraunces",Georgia,serif;font-weight:560;font-size:1.65rem;margin-bottom:8px}
+    .contact-form p{color:var(--muted);font-size:.94rem;margin:0 0 24px}
+    .field{margin-bottom:18px}
+    label{display:block;font-size:.84rem;font-weight:800;margin-bottom:7px}
+    input,select,textarea{
+      width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;
+      padding:13px 14px;font:inherit;color:var(--ink);outline:none;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,111,46,.16)}
+    textarea{min-height:118px;resize:vertical}
+    .form-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+    footer{margin-top:96px;border-top:1px solid rgba(246,241,232,.2);padding:28px 0 34px;color:#aeb9c9;font-size:.9rem}
+    .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px}
+    footer a{text-decoration:none;font-weight:700;color:var(--paper)}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media (max-width:920px){
+      section{padding:78px 0}
+      .menu-button{display:block}
+      .nav{
+        position:absolute;top:74px;left:20px;right:20px;
+        display:none;flex-direction:column;align-items:stretch;gap:0;
+        background:var(--white);border:1px solid var(--line);border-radius:18px;
+        padding:14px;box-shadow:var(--shadow);
+      }
+      .nav.open{display:flex}
+      .nav a{padding:13px 12px}
+      .nav .nav-cta{text-align:center;margin-top:8px}
+      .hero{padding-top:48px}
+      .hero-grid,.section-head,.about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:46px}
+      .portrait-wrap{justify-self:start;width:min(520px,100%)}
+      .portrait-note{left:16px}
+      .project,.project:nth-child(even){grid-template-columns:1fr;gap:28px}
+      .project:nth-child(even) .project-media{order:0}
+      .steps{grid-template-columns:1fr 1fr}
+      .service-body{margin-left:0}
+    }
+    @media (max-width:560px){
+      body{font-size:16px}
+      .wrap{width:calc(100% - 32px)}
+      .brand small{display:none}
+      .hero h1{font-size:3.15rem}
+      .hero-actions .button{flex:1}
+      .portrait-wrap::before{inset:14px -8px -14px 14px}
+      .portrait-note{position:relative;left:auto;bottom:auto;margin:-28px 16px 0;max-width:none}
+      .discipline-strip .wrap{display:grid;grid-template-columns:1fr 1fr}
+      .discipline-strip span::after{display:none}
+      .steps,.principles{grid-template-columns:1fr}
+      .principle:nth-child(even){padding-left:0;border-left:0}
+      .service summary{grid-template-columns:46px 1fr auto;gap:14px;padding:23px 0}
+      .service-icon{width:40px;height:40px}
+      .contact-form{padding:24px}
+      footer{margin-top:72px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Saleem Wareez home">
+        <span class="brand-mark">SW</span>
+        <span>Saleem Wareez<small>Shopify designer</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#contact">Start a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Shopify design · SEO · CRO</p>
+          <h1>A store should feel <em>easy</em> to buy from.</h1>
+          <p class="hero-copy">I’m Saleem Wareez, a Shopify store designer based in Lagos. I help brands turn a good product range into a clear, credible online store — one customers can understand quickly and shop with confidence.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">Tell me about your store <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#work">See selected work</a>
+          </div>
+          <div class="hero-meta" aria-label="Availability and location">
+            <span><i class="dot" aria-hidden="true"></i> Available for new projects</span>
+            <span>Lagos, Nigeria</span>
+            <span>Working with brands online</span>
+          </div>
+        </div>
+        <div class="portrait-wrap reveal">
+          <img class="portrait" src="assets/portrait-suit.png" alt="Saleem Wareez in a navy suit">
+          <div class="portrait-note">
+            <strong>Design, search and conversion, considered together.</strong>
+            <span>Not decoration for its own sake. Every page has a job to do.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="discipline-strip" aria-label="Areas of expertise">
+      <div class="wrap">
+        <span>Store design</span>
+        <span>Product pages</span>
+        <span>Shopify SEO</span>
+        <span>Conversion optimisation</span>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Stores with a clearer story.</h2>
+          </div>
+          <p class="lead">A selection of Shopify design and optimisation work, from first storefronts to considered redesigns.</p>
+        </div>
+
+        <div class="filters" aria-label="Filter projects">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button class="filter" type="button" data-filter="design" aria-pressed="false">Store design</button>
+          <button class="filter" type="button" data-filter="seo" aria-pressed="false">SEO &amp; optimisation</button>
+          <button class="filter" type="button" data-filter="redesign" aria-pressed="false">Redesign</button>
+        </div>
+
+        <div class="work-list">
+          <article class="project reveal" data-category="design">
+            <div class="project-media"><img src="assets/work-fashion.jpg" alt="Fashion Shopify store project preview" loading="lazy"></div>
+            <div>
+              <span class="project-number">01 — STORE DESIGN</span>
+              <h3>Fashion Shopify Store</h3>
+              <p>A mobile-friendly fashion storefront designed to let the products lead, with product pages that make size, detail and delivery information easy to find.</p>
+              <ul class="tags"><li>Shopify design</li><li>Product pages</li><li>Mobile shopping</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-category="design">
+            <div class="project-media"><img src="assets/work-beauty.jpg" alt="Beauty and skincare Shopify store project preview" loading="lazy"></div>
+            <div>
+              <span class="project-number">02 — STORE DESIGN</span>
+              <h3>Beauty &amp; Skincare Store</h3>
+              <p>A calm, clean storefront for beauty products, with careful product presentation and the reassurance shoppers look for before they buy.</p>
+              <ul class="tags"><li>Store design</li><li>Product presentation</li><li>SEO</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-category="seo">
+            <div class="project-media"><img src="assets/work-optimization.jpg" alt="E-commerce store optimisation project preview" loading="lazy"></div>
+            <div>
+              <span class="project-number">03 — SHOPIFY SEO</span>
+              <h3>E-commerce Store Optimisation</h3>
+              <p>Improved product descriptions, better-organised collections and clearer navigation, so the store is easier to find and easier to move through.</p>
+              <ul class="tags"><li>Shopify SEO</li><li>Collections</li><li>CRO</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal" data-category="redesign">
+            <div class="project-media"><img src="assets/work-redesign.jpg" alt="Professional Shopify redesign project preview" loading="lazy"></div>
+            <div>
+              <span class="project-number">04 — STORE UPGRADE</span>
+              <h3>Professional Shopify Redesign</h3>
+              <p>A refreshed layout with stronger navigation and product pages that hold up properly on a phone, where most customers will meet the store first.</p>
+              <ul class="tags"><li>Redesign</li><li>Navigation</li><li>Responsive layout</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2>What I can help with.</h2>
+          </div>
+          <p class="lead">Start with a new store, improve the one you have, or work on the pages that matter most. Open a service to see what it covers.</p>
+        </div>
+
+        <div class="service-list">
+          <details class="service reveal" open>
+            <summary>
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16l-1.2 12.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg></span>
+              <h3>Shopify store design</h3><span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <p>A complete storefront built around your products and brand, with a homepage, collections and product pages that feel considered from the first click.</p>
+              <ul><li>Homepage</li><li>Collections</li><li>Product pages</li><li>Mobile layout</li></ul>
+            </div>
+          </details>
+
+          <details class="service reveal">
+            <summary>
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span>
+              <h3>Store redesign</h3><span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <p>A cleaner structure and a more premium feel for an existing store, without losing the products and content you have already built.</p>
+              <ul><li>Layout refresh</li><li>Navigation</li><li>Brand presentation</li></ul>
+            </div>
+          </details>
+
+          <details class="service reveal">
+            <summary>
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 20V10M12 20V4M19 20v-7"/><path d="m4 13 5-4 4 3 6-6"/></svg></span>
+              <h3>Product pages &amp; CRO</h3><span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <p>Product pages that answer the customer’s questions in the right order: what it is, why it is worth it, how delivery works, and what to do next.</p>
+              <ul><li>Product storytelling</li><li>Trust details</li><li>Clear calls to action</li></ul>
+            </div>
+          </details>
+
+          <details class="service reveal">
+            <summary>
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+              <h3>Shopify SEO</h3><span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <p>Product, collection and page structure prepared so search engines can understand the store and the right shoppers can find it.</p>
+              <ul><li>Product SEO</li><li>Collection structure</li><li>Page titles &amp; content</li></ul>
+            </div>
+          </details>
+
+          <details class="service reveal">
+            <summary>
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z"/></svg></span>
+              <h3>Speed &amp; checkout flow</h3><span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <p>Attention to the parts that quietly lose sales: slow pages, confusing menus, awkward filters and unnecessary steps between browsing and checkout.</p>
+              <ul><li>Speed checks</li><li>Menus &amp; filters</li><li>Cart flow</li></ul>
+            </div>
+          </details>
+
+          <details class="service reveal">
+            <summary>
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <h3>Email &amp; SMS automation</h3><span class="service-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="service-body">
+              <p>Welcome, cart and follow-up messages that keep the store in touch with shoppers after they leave, written in a voice that sounds like your brand.</p>
+              <ul><li>Welcome flow</li><li>Cart reminders</li><li>Follow-ups</li></ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <img class="about-photo reveal" src="assets/portrait-desk.png" alt="Saleem Wareez working at his desk with a laptop" loading="lazy">
+        <div class="about-copy reveal">
+          <p class="eyebrow">About</p>
+          <h2>Good design should make the decision easier.</h2>
+          <p>I’m Saleem Wareez, a Shopify store designer based in Nigeria. I help business owners create professional, user-friendly stores that showcase their products properly and build customer trust.</p>
+          <p>My work sits where design, search and conversion meet. A store can look beautiful and still be hard to buy from; it can be well optimised and still feel forgettable. I care about getting both sides right.</p>
+          <div class="principles">
+            <div class="principle"><strong>Mobile first</strong><span>Layouts are checked where most shoppers actually browse: on a phone.</span></div>
+            <div class="principle"><strong>Clear before clever</strong><span>Customers should never have to work out what you sell or how to buy it.</span></div>
+            <div class="principle"><strong>Built to be found</strong><span>Product and collection pages are structured with search in mind.</span></div>
+            <div class="principle"><strong>Support after launch</strong><span>Launch is a milestone, not the end of the conversation.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Process</p>
+            <h2>From first look to launch.</h2>
+          </div>
+          <p class="lead">A straightforward way of working, so you always know what is happening and what comes next.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-number">01</div><h3>Discover &amp; audit</h3><p>I review your store, products and goals, then agree the design, SEO and conversion priorities that matter most.</p></article>
+          <article class="step reveal"><div class="step-number">02</div><h3>Design</h3><p>I plan the layout, structure and visual direction, keeping your brand at the centre of every page.</p></article>
+          <article class="step reveal"><div class="step-number">03</div><h3>Build &amp; optimise</h3><p>I build the storefront and tune product pages, navigation and speed for a smooth shopping experience.</p></article>
+          <article class="step reveal"><div class="step-number">04</div><h3>Launch &amp; support</h3><p>I check the finished store on mobile and desktop, launch it, and stay available for follow-up help.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq-grid">
+        <div class="reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, answered plainly.</h2>
+          <p class="lead" style="margin-top:22px">Anything else on your mind, send it over. I would rather answer it properly than leave you guessing.</p>
+        </div>
+        <div class="reveal">
+          <details class="faq-item" open>
+            <summary>How does a project usually start?</summary>
+            <p>With a conversation about your products, your customers and what the store needs to do. If you already have a store, I review it first and share where I would focus.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What do you need from me?</summary>
+            <p>A clear idea of your products and audience, access to your existing store if you have one, and any brand assets such as a logo and photos. References to stores you like are helpful too.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How long will it take?</summary>
+            <p>That depends on the size of the catalogue and how many pages we are working on. After our first conversation I will share a realistic schedule and keep you updated at each stage.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I ask for changes?</summary>
+            <p>Yes. The process includes review rounds before launch, so you can share feedback and I can refine the design until it feels right for your brand.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you help after launch?</summary>
+            <p>Yes. I stay available for follow-up help, small improvements and advice on keeping the store fast and easy to shop.</p>
+          </details>
+          <details class="faq-item">
+            <summary>I already have a store. Can you improve it?</summary>
+            <p>Yes. I can redesign and improve an existing store by refining the layout, navigation, product pages and speed, without losing the products and content you already have.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="eyebrow">Start a project</p>
+            <h2>Tell me what you’re building.</h2>
+            <p class="contact-copy">A new store, a redesign, or a product page that is not doing its job — send a few details and I will come back with sensible next steps.</p>
+            <div class="contact-links">
+              <a href="mailto:hello@saleemwareez.com"><small>Email</small>hello@saleemwareez.com</a>
+              <a href="tel:+2348168392736"><small>Phone</small>+234 816 839 2736</a>
+              <span><small>Based in</small><strong>Lagos, Nigeria</strong></span>
+            </div>
+          </div>
+          <form class="contact-form reveal" id="contact-form">
+            <h3>Send an enquiry</h3>
+            <p>This opens your email app with the message ready to send.</p>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="service">What do you need?</label>
+              <select id="service" name="service">
+                <option>Shopify store design</option>
+                <option>Store redesign</option>
+                <option>Product page optimisation</option>
+                <option>Shopify SEO</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="store">Store link, if you have one</label>
+              <input id="store" name="store" inputmode="url" placeholder="yourstore.com">
+            </div>
+            <div class="field">
+              <label for="message">About the project</label>
+              <textarea id="message" name="message" required placeholder="What do you sell, and what would you like the store to do better?"></textarea>
+            </div>
+            <button class="button button-primary" type="submit" style="width:100%">Prepare email <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Prefer to write directly? Email <a href="mailto:hello@saleemwareez.com">hello@saleemwareez.com</a>.</p>
+          </form>
+        </div>
+        <footer>
+          <div class="footer-inner">
+            <span>© <span id="year"></span> Saleem Wareez. Shopify store design, SEO &amp; CRO.</span>
+            <span><a href="#work">Work</a> &nbsp;·&nbsp; <a href="#services">Services</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const menuButton = document.querySelector('.menu-button');
+    const nav = document.querySelector('.nav');
+
+    addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', scrollY > 12);
+    }, { passive: true });
+
+    menuButton.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', open);
+      menuButton.textContent = open ? 'Close' : 'Menu';
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = 'Menu';
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const filterButtons = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
+        const filter = button.dataset.filter;
+        projects.forEach(project => {
+          project.hidden = filter !== 'all' && project.dataset.category !== filter;
+        });
+      });
+    });
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    document.querySelector('#contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent('Shopify project enquiry — ' + data.get('service'));
+      const body = encodeURIComponent(
+        'Hello Saleem,\n\n' +
+        'My name is ' + data.get('name') + '.\n' +
+        'I need: ' + data.get('service') + '\n' +
+        (data.get('store') ? 'Store: ' + data.get('store') + '\n' : '') +
+        '\n' + data.get('message') + '\n'
+      );
+      location.href = 'mailto:hello@saleemwareez.com?subject=' + subject + '&body=' + body;
+    });
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
